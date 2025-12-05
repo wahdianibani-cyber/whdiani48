@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Book Appointment - Glow Salon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* Gaya Khusus untuk Halaman Booking */
+        .booking-section {
+            padding: 80px 0;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            min-height: calc(100vh - 120px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .booking-container {
+            max-width: 600px; /* Lebih lebar untuk formulir yang lebih detail */
+            width: 90%;
+            background-color: var(--accent-dark);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            text-align: left;
+        }
+        .booking-container h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .booking-form .form-group {
+            margin-bottom: 20px;
+        }
+        .booking-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .booking-form input[type="text"],
+        .booking-form input[type="email"],
+        .booking-form input[type="tel"],
+        .booking-form input[type="date"],
+        .booking-form input[type="time"],
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #2a2a2a;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .booking-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .btn-submit-booking {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-title">Glow Salon</div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#services" class="nav-link">Services</a></li>
+                    <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-primary-dark">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <div class="booking-container">
+                <h2>Pesan Layanan Anda Sekarang</h2>
+                <form id="booking-form" class="booking-form">
+                    
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" placeholder="Nama Anda" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Email aktif Anda" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="layanan">Pilih Layanan</label>
+                        <select id="layanan" name="layanan" required>
+                            <option value="">-- Pilih Salah Satu --</option>
+                            <option value="hairstyle">Hairstyle & Coloring</option>
+                            <option value="makeup">Makeup & Bridal</option>
+                            <option value="spa">Body Treatment & Spa</option>
+                            <option value="facial">Facial & Skincare</option>
+                            <option value="manicure">Manicure & Pedicure</option>
+                            <option value="lash">Lash & Brow</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Reservasi</label>
+                        <input type="date" id="tanggal" name="tanggal" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waktu">Waktu Reservasi</label>
+                        <input type="time" id="waktu" name="waktu" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="catatan">Catatan Tambahan (Opsional)</label>
+                        <textarea id="catatan" name="catatan" placeholder="Detail permintaan khusus, seperti warna rambut spesifik, dsb."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit-booking">Kirim Reservasi</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Glow Salon. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulasikan pengiriman data reservasi
+            alert('Reservasi Anda telah diterima! Kami akan segera menghubungi Anda untuk konfirmasi.');
+            
+            // Opsional: Redirect ke halaman utama setelah sukses
+            window.location.href = 'index.html'; 
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<?php 
+// 1. Wajib dimulai untuk session/error handling
+session_start(); 
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Glow Salon</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Gaya dasar untuk kotak login agar konsisten dengan tema gelap */
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #1e1e1e; 
+            color: #f0f0f0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-box { 
+            background: #383838; 
+            padding: 40px; 
+            border-radius: 10px; 
+            width: 350px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5); 
+        }
+        /* Gaya untuk pesan error */
+        .error-message { 
+            color: #ff6b6b; 
+            text-align: center; 
+            margin-bottom: 15px; 
+            background: #442020; /* Warna latar belakang gelap untuk error */
+            padding: 10px; 
+            border-radius: 5px; 
+            border: 1px solid #ff6b6b;
+        }
+        input[type="text"], input[type="password"] { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0 20px 0; 
+            border: none;
+            border-radius: 6px; 
+            background: #2a2a2a; 
+            color: #f0f0f0; 
+            box-sizing: border-box; 
+        }
+        .btn-primary {
+            background-color: #e6a7b1; 
+            color: #1e1e1e; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: bold; 
+            transition: background-color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Masuk ke Akun Anda</h2>
+        
+            <form action="" method="POST">
+            <input type="text" name="username" placeholder="Username (user_glow / admin_glow)" required>
+            <input type="password" name="password" placeholder="Password (password123 / admin123)" required>
+            <button type="submit" class="btn-primary">LOGIN</button>
+        </form>
+        
+        <p style="text-align:center; margin-top:15px;"><a href="index.html" style="color: #e6a7b1; text-decoration: none;">Kembali ke Beranda</a></p>
+    </div>
+</body>
+</html>

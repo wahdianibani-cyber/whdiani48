@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title id="detail-title">Detail Layanan - Glow Salon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* Gaya Khusus untuk Halaman Detail Layanan */
+        .detail-header {
+            background-color: var(--secondary-color);
+            padding: 100px 0 50px;
+            text-align: center;
+        }
+        .detail-header h1 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .detail-header p {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        .detail-content-section {
+            background-color: var(--light-bg); /* Dusty Pink */
+            color: var(--text-dark);
+            padding: 60px 0;
+            min-height: 70vh;
+        }
+        .detail-layout {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        .detail-image-container {
+            flex: 0 0 45%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 120px; /* Posisi sticky di bawah header */
+        }
+        .detail-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .detail-text-info {
+            flex: 1;
+        }
+        .detail-text-info h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        .detail-text-info p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        .detail-text-info ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+        .detail-text-info ul li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .detail-text-info ul li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+        .price-tag span {
+            color: var(--primary-color);
+        }
+        
+        /* Responsive Detail Page */
+        @media (max-width: 992px) {
+            .detail-layout {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .detail-image-container {
+                position: static;
+                width: 100%;
+            }
+            .detail-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .detail-header {
+                padding: 80px 0 30px;
+            }
+            .detail-header h1 {
+                font-size: 2rem;
+            }
+            .detail-content-section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-title">Glow Salon</div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#services" class="nav-link active">Services</a></li>
+                    <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="signup.html" class="btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="detail-header">
+            <div class="container">
+                <h1 id="service-title">Nama Layanan</h1>
+                <p id="service-tagline">Tagline singkat layanan.</p>
+            </div>
+        </section>
+
+        <section class="detail-content-section">
+            <div class="container detail-layout">
+                
+                <div class="detail-image-container">
+                    <img id="service-image" src="images/placeholder.png" alt="Gambar Layanan" />
+                </div>
+                
+                <div class="detail-text-info">
+                    <h2 id="section-desc-title">Deskripsi Lengkap</h2>
+                    <p id="service-description">Deskripsi akan dimuat di sini...</p>
+                    
+                    <h2>Keunggulan Layanan</h2>
+                    <ul id="service-features">
+                        </ul>
+                    
+                    <div class="price-tag" id="service-price">
+                        Mulai dari: <span>Rp XXX.XXX</span>
+                    </div>
+
+                    <a href="booking.html" class="btn btn-primary-hero btn-hero-book-now">Pesan Layanan Ini Sekarang</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Glow Salon. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 1. Database Layanan
+        const servicesData = {
+            hairstyle: {
+                title: "Hairstyle & Coloring",
+                tagline: "Transformasi total rambut dengan teknik pewarnaan premium.",
+                image: "images/service1.png",
+                price: "Rp 350.000",
+                description: "Layanan penataan rambut dan pewarnaan kami didukung oleh teknisi bersertifikat dan hanya menggunakan produk L'Oréal dan Kerastase. Mulai dari balayage, highlight, hingga potongan rambut klasik, kami menjamin hasil yang tahan lama dan menawan. Konsultasi warna gratis tersedia sebelum sesi.",
+                features: [
+                    "Konsultasi Rambut Gratis",
+                    "Pewarnaan Permanen Bebas Amonia",
+                    "Potongan Rambut Trendi (Korean, Wolf Cut, Classic Bob)",
+                    "Perawatan Pasca Warna Premium (pH Balancing)"
+                ]
+            },
+            makeup: {
+                title: "Makeup & Bridal",
+                tagline: "Riasan sempurna untuk momen terpenting dalam hidup Anda.",
+                image: "images/service2.png",
+                price: "Rp 1.500.000",
+                description: "Kami menyediakan layanan makeup profesional, khususnya untuk pernikahan dan acara penting lainnya. Kami fokus pada riasan yang menonjolkan kecantikan alami Anda, tahan lama, dan anti-caking. Tersedia paket pre-wedding dan paket keluarga.",
+                features: [
+                    "Trial Make Up (Termasuk Koreksi)",
+                    "Riasan Tahan Air & Tahan Lama",
+                    "Penggunaan Kosmetik High-End (Dior, Channel, NARS)",
+                    "Free Retouch Kit untuk Hari-H"
+                ]
+            },
+            spa: {
+                title: "Body Treatment & Spa",
+                tagline: "Pengalaman relaksasi tubuh dan pikiran yang mewah.",
+                image: "images/service3.png",
+                price: "Rp 400.000",
+                description: "Layanan spa kami dirancang untuk memulihkan energi dan menghilangkan stres. Pilih dari berbagai pijat aromaterapi, lulur rempah tradisional, hingga sauna inframerah. Semua ruangan privat, tenang, dan higienis.",
+                features: [
+                    "Pijat Aromaterapi Bali/Swedia 90 Menit",
+                    "Lulur Tradisional (Boreh/Jawa)",
+                    "Akses ke Sauna & Jacuzzi",
+                    "Minuman Herbal Gratis setelah Perawatan"
+                ]
+            },
+            facial: {
+                title: "Facials & Skincare",
+                tagline: "Perawatan wajah personal yang disesuaikan dengan kebutuhan kulit Anda.",
+                image: "images/service4.png",
+                price: "Rp 300.000",
+                description: "Kami menawarkan berbagai jenis facial, mulai dari facial basic, detox, anti-aging, hingga microneedling. Analisis kulit dilakukan oleh ahli dermatologis sebelum perawatan untuk memastikan hasil yang maksimal dan aman.",
+                features: [
+                    "Analisis Kulit Digital",
+                    "Facial Detox Oksigen",
+                    "Ekstraksi Komedo Minim Nyeri",
+                    "Masker Kolagen Khusus"
+                ]
+            },
+            manicure: {
+                title: "Manicure & Pedicure",
+                tagline: "Kuku sehat, bersih, dan seni kuku (nail art) yang unik.",
+                image: "images/service5.png",
+                price: "Rp 150.000",
+                description: "Perawatan kuku lengkap dari pembersihan, pembentukan, hingga kutikula treatment. Kami juga ahli dalam seni kuku gel, akrilik, dan 3D. Kebersihan alat dijamin steril menggunakan Autoclave.",
+                features: [
+                    "Sterilisasi Alat Standard Klinis",
+                    "Ratusan Pilihan Warna Gel Polish",
+                    "Massage Tangan & Kaki",
+                    "Bonus Kutikula Oil Premium"
+                ]
+            },
+            lash: {
+                title: "Lash & Brow Bar",
+                tagline: "Mata yang memikat dengan bulu mata dan alis yang sempurna.",
+                image: "images/service6.png",
+                price: "Rp 250.000",
+                description: "Layanan Lash Lift, Eyelash Extension (Volume/Classic), dan Microblading/Sulap Alis. Tim kami menggunakan lem hypoallergenic dan bahan berkualitas tinggi untuk memastikan kenyamanan dan keamanan mata Anda.",
+                features: [
+                    "Lem Hypoallergenic",
+                    "Konsultasi Bentuk Alis (Face Mapping)",
+                    "Retouch Eyelash Gratis (1x dalam 3 hari)",
+                    "Hasil Natural & Tahan Lama"
+                ]
+            }
+        };
+
+        function loadServiceDetail() {
+            // Mendapatkan ID layanan dari URL (?id=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceId = urlParams.get('id');
+
+            // Cek apakah ID layanan ada di database
+            const service = servicesData[serviceId];
+
+            if (service) {
+                // Update Metadata & Header
+                document.getElementById('detail-title').textContent = `${service.title} - Glow Salon`;
+                document.getElementById('service-title').textContent = service.title;
+                document.getElementById('service-tagline').textContent = service.tagline;
+
+                // Update Gambar
+                document.getElementById('service-image').src = service.image;
+                document.getElementById('service-image').alt = service.title;
+                
+                // Update Deskripsi & Harga
+                document.getElementById('service-description').textContent = service.description;
+                document.getElementById('service-price').innerHTML = `Mulai dari: <span>${service.price}</span>`;
+                
+                // Update Fitur
+                const featuresList = document.getElementById('service-features');
+                featuresList.innerHTML = ''; 
+                service.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-check-circle"></i> ${feature}`;
+                    featuresList.appendChild(li);
+                });
+
+            } else {
+                // Jika ID tidak ditemukan, tampilkan pesan error atau alihkan
+                document.getElementById('service-title').textContent = "Layanan Tidak Ditemukan";
+                document.getElementById('service-tagline').textContent = "Mohon maaf, layanan yang Anda cari tidak tersedia atau salah alamat.";
+                document.querySelector('.detail-layout').innerHTML = '<p class="container" style="text-align:center; padding: 50px;">Kembali ke <a href="index.html#services" style="color: var(--text-dark); font-weight: bold;">Halaman Layanan</a>.</p>';
+                document.getElementById('detail-title').textContent = "Error - Glow Salon";
+            }
+        }
+
+        // Panggil fungsi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', loadServiceDetail);
+    </script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Panel - Glow Salon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="admin-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Glow</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-item active" data-target="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#" class="nav-item" data-target="pemesanan"><i class="fas fa-calendar-check"></i> Pemesanan</a></li>
+                    <li><a href="#" class="nav-item" data-target="pelanggan"><i class="fas fa-users"></i> Pelanggan</a></li>
+                    <li><a href="#" class="nav-item" data-target="layanan-harga"><i class="fas fa-cut"></i> Layanan & Harga</a></li>
+                    <li><a href="#" class="nav-item" data-target="pengaturan"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                    <li class="logout-btn"><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Kembali ke Beranda</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-content-admin">
+            
+            <header>
+                <h1 id="page-title">Dashboard Utama</h1>
+                <div class="user-profile">
+                    Welcome, <a href="#">Admin </a>
+                </div>
+            </header>
+
+            <div id="dashboard" class="page-content-wrapper">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="icon-wrap"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="number">12</div>
+                        <div class="label">Pemesanan Hari Ini</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-wrap"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="number">Rp 7M</div>
+                        <div class="label">Pendapatan Bulan Ini</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-wrap"><i class="fas fa-list-alt"></i></div>
+                        <div class="number">78</div>
+                        <div class="label">Pemesanan Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="icon-wrap"><i class="fas fa-users"></i></div>
+                        <div class="number">345</div>
+                        <div class="label">Pelanggan Baru</div>
+                    </div>
+                </div>
+
+                <section class="bookings-section">
+                    <h2>Pemesanan Terbaru</h2>
+                    <div class="bookings-table-container">
+                        <table class="bookings-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama Pelanggan</th>
+                                    <th>Layanan</th>
+                                    <th>Tanggal & Waktu</th>
+                                    <th>Status</th>
+                                    <th>Total Biaya</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#9001</td><td>Citra Kirana</td><td>Hairstyle & Coloring</td><td>22/11/2025, 14:00</td><td><span class="status-badge confirmed">Confirmed</span></td><td>Rp 850.000</td></tr>
+                                <tr><td>#9002</td><td>Dewi Sartika</td><td>Body Treatment & Spa</td><td>22/11/2025, 16:30</td><td><span class="status-badge pending">Pending</span></td><td>Rp 400.000</td></tr>
+                                <tr><td>#9003</td><td>Risa Annisa</td><td>Makeup & Bridal (Trial)</td><td>23/11/2025, 10:00</td><td><span class="status-badge confirmed">Confirmed</span></td><td>Rp 500.000</td></tr>
+                                <tr><td>#8999</td><td>Fadlan S.</td><td>Facials & Skincare</td><td>21/11/2025, 18:00</td><td><span class="status-badge completed">Completed</span></td><td>Rp 350.000</td></tr>
+                                <tr><td>#8998</td><td>Ayu Ting</td><td>Manicure & Pedicure</td><td>21/11/2025, 14:30</td><td><span class="status-badge completed">Completed</span></td><td>Rp 250.000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            
+            <div id="pemesanan" class="page-content-wrapper hidden">
+                <h2>Kelola Semua Pemesanan</h2>
+                <p style="color: #ccc;">Di sini Anda dapat melihat, mengedit, dan mengubah status semua pemesanan. (Simulasi)</p>
+                <div class="bookings-table-container">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Pelanggan</th>
+                                <th>Layanan</th>
+                                <th>Tanggal & Waktu</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>#9004</td><td>Budi Santoso</td><td>Lash & Brow Bar</td><td>23/11/2025, 12:00</td><td><span class="status-badge pending">Pending</span></td><td><button onclick="changeStatus(this, 'Confirmed')" class="btn btn-sm" style="background-color: #4cd964; color: black; border: none; padding: 5px;">Konfirmasi</button></td></tr>
+                            <tr><td>#9005</td><td>Siti Aminah</td><td>Hairstyle & Coloring</td><td>24/11/2025, 09:00</td><td><span class="status-badge confirmed">Confirmed</span></td><td><button onclick="changeStatus(this, 'Completed')" class="btn btn-sm" style="background-color: var(--primary-color); color: black; border: none; padding: 5px;">Selesaikan</button></td></tr>
+                            <tr><td>#9006</td><td>Joko Anwar</td><td>Body Treatment & Spa</td><td>25/11/2025, 15:00</td><td><span class="status-badge completed">Completed</span></td><td>-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="pelanggan" class="page-content-wrapper hidden">
+                <h2>Daftar Pelanggan</h2>
+                <p style="color: #ccc;">Manajemen data dan riwayat pelanggan. (Simulasi)</p>
+                <table class="bookings-table">
+                    <thead>
+                        <tr><th>ID</th><th>Nama</th><th>Email</th><th>Total Kunjungan</th><th>Bergabung Sejak</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>CL001</td><td>Citra Kirana</td><td>c**@mail.com</td><td>15</td><td>Jan 2024</td></tr>
+                        <tr><td>CL002</td><td>Dewi Sartika</td><td>d**@mail.com</td><td>5</td><td>Sep 2025</td></tr>
+                        <tr><td>CL003</td><td>Risa Annisa</td><td>r**@mail.com</td><td>2</td><td>Nov 2025</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="layanan-harga" class="page-content-wrapper hidden">
+                <h2>Manajemen Layanan & Harga</h2>
+                <p style="color: #ccc;">Edit deskripsi, fitur, dan harga dari setiap layanan. (Simulasi)</p>
+                <ul style="list-style: disc; margin-left: 20px; color: #ccc;">
+                    <li>Hairstyle & Coloring: Rp 350.000 <button class="btn btn-sm" style="margin-left: 10px;">Edit</button></li>
+                    <li>Makeup & Bridal: Rp 1.500.000 <button class="btn btn-sm" style="margin-left: 10px;">Edit</button></li>
+                    <li>Body Treatment & Spa: Rp 400.000 <button class="btn btn-sm" style="margin-left: 10px;">Edit</button></li>
+                </ul>
+            </div>
+
+            <div id="pengaturan" class="page-content-wrapper hidden">
+                <h2>Pengaturan Sistem</h2>
+                <p style="color: #ccc;">Ubah detail salon, jam operasional, dan kredensial admin. (Simulasi)</p>
+                <form>
+                    <label style="display: block; margin-top: 15px;">Nama Salon:</label>
+                    <input type="text" value="Glow Salon" style="padding: 8px; width: 300px; background-color: #2a2a2a; color: white; border: 1px solid #444;">
+                    <br>
+                    <label style="display: block; margin-top: 15px;">Jam Buka:</label>
+                    <input type="text" value="09:00 - 20:00" style="padding: 8px; width: 300px; background-color: #2a2a2a; color: white; border: 1px solid #444;">
+                </form>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.page-content-wrapper');
+            const pageTitle = document.getElementById('page-title');
+
+            // Fungsi untuk menampilkan/menyembunyikan konten
+            function showPage(targetId) {
+                // Sembunyikan semua halaman
+                pages.forEach(page => {
+                    page.classList.add('hidden');
+                });
+
+                // Tampilkan halaman yang ditargetkan
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                    
+                    // Update judul halaman
+                    let titleText = targetId.charAt(0).toUpperCase() + targetId.slice(1);
+                    if (targetId === 'dashboard') {
+                        titleText = 'Dashboard Utama';
+                    } else if (targetId === 'pemesanan') {
+                        titleText = 'Kelola Pemesanan';
+                    } else if (targetId === 'pelanggan') {
+                        titleText = 'Daftar Pelanggan';
+                    } else if (targetId === 'layanan-harga') {
+                        titleText = 'Layanan & Harga';
+                    } else if (targetId === 'pengaturan') {
+                        titleText = 'Pengaturan Sistem';
+                    }
+                    pageTitle.textContent = titleText;
+                }
+            }
+
+            // Event listener untuk navigasi sidebar
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus kelas 'active' dari semua item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+
+                    // Tambahkan kelas 'active' ke item yang diklik
+                    this.classList.add('active');
+
+                    // Tampilkan konten yang relevan
+                    const target = this.getAttribute('data-target');
+                    showPage(target);
+                });
+            });
+
+            // Simulasi Fungsionalitas Tabel (Mengubah Status)
+            window.changeStatus = function(buttonElement, newStatus) {
+                const statusCell = buttonElement.parentNode.previousElementSibling;
+                const statusBadge = statusCell.querySelector('.status-badge');
+
+                // Hapus semua kelas status lama
+                statusBadge.classList.remove('pending', 'confirmed', 'completed');
+                
+                // Tambahkan kelas status baru
+                if (newStatus === 'Confirmed') {
+                    statusBadge.textContent = 'Confirmed';
+                    statusBadge.classList.add('confirmed');
+                    buttonElement.textContent = 'Selesaikan';
+                    buttonElement.setAttribute('onclick', "changeStatus(this, 'Completed')");
+                    buttonElement.style.backgroundColor = 'var(--primary-color)';
+                } else if (newStatus === 'Completed') {
+                    statusBadge.textContent = 'Completed';
+                    statusBadge.classList.add('completed');
+                    buttonElement.textContent = '-';
+                    buttonElement.disabled = true;
+                    buttonElement.style.backgroundColor = '#404040';
+                }
+                
+                // Pada Back-end, di sini akan ada AJAX call untuk update database.
+                alert(`[SIMULASI] Status berhasil diubah menjadi: ${newStatus}`);
+            };
+
+            // Inisialisasi: Pastikan halaman dashboard muncul saat dimuat
+            showPage('dashboard');
+        });
+    </script>
+</body>
+</html>

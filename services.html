@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title id="detail-title">Detail Layanan - Glow Salon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* Gaya spesifik untuk halaman detail */
+        .service-detail-section {
+            padding: 100px 0 120px;
+            background-color: var(--secondary-color);
+            min-height: 80vh;
+        }
+        .detail-layout {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+        .detail-content {
+            flex: 2;
+            color: var(--text-light);
+        }
+        .detail-content h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 3px solid #333;
+            padding-bottom: 10px;
+        }
+        .detail-content h3 {
+            font-size: 1.6rem;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        .detail-content p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .price-box {
+            background-color: var(--accent-dark);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow-heavy);
+            margin-top: 30px;
+        }
+        .price-box .starting-at {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+        .price-box .price-tag {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .feature-list-detail {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        .feature-list-detail li {
+            background: var(--accent-dark);
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            font-weight: 400;
+            color: #fff;
+        }
+        .feature-list-detail li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Sidebar Kanan */
+        .detail-sidebar {
+            flex: 1;
+            max-width: 400px;
+            position: sticky;
+            top: 100px; /* Jarak dari header */
+        }
+        .detail-image-box {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            border: 5px solid var(--accent-dark);
+        }
+        .detail-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Kembali ke Services */
+        .back-link-wrap {
+            margin-bottom: 30px;
+        }
+        .back-link-wrap a {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .back-link-wrap a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1024px) {
+            .detail-layout {
+                flex-direction: column;
+            }
+            .detail-sidebar {
+                position: static;
+                max-width: 100%;
+                order: -1; /* Pindah gambar ke atas di mobile */
+            }
+            .detail-image-box {
+                height: 300px;
+                margin-bottom: 30px;
+            }
+            .price-box {
+                margin-top: 0;
+                margin-bottom: 30px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-title">Glow Salon</div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="index.html#hero" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#services" class="nav-link active">Services</a></li>
+                    <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="signup.html" class="btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </header>
+    
+    <section class="service-detail-section">
+        <div class="container">
+            <div class="back-link-wrap">
+                <a href="index.html#services"><i class="fas fa-arrow-left"></i> Kembali ke Daftar Layanan</a>
+            </div>
+            
+            <div class="detail-layout">
+                
+                <div class="detail-content">
+                    <h1 id="service-title">Nama Layanan</h1>
+                    <p id="service-description">Deskripsi Singkat Layanan...</p>
+                    
+                    <h3>Mengapa Memilih Layanan Ini?</h3>
+                    <p id="service-why-us">Keunggulan layanan, penggunaan produk premium, dan didukung oleh ahli berpengalaman.</p>
+                    
+                    <h3>Proses Layanan</h3>
+                    <ul id="service-process" class="feature-list-detail">
+                        <li><i class="fas fa-magic"></i> Proses 1 (Dinamis)</li>
+                        <li><i class="fas fa-hand-sparkles"></i> Proses 2 (Dinamis)</li>
+                    </ul>
+
+                    <h3>Harga Layanan</h3>
+                    <div id="service-price-box" class="price-box">
+                         <div class="starting-at">Mulai dari</div>
+                         <div class="price-tag">Rp 000.000</div>
+                         <a href="booking.html" class="btn btn-primary">Book Appointment Sekarang</a>
+                    </div>
+                </div>
+                
+                <div class="detail-sidebar">
+                    <div id="service-image" class="detail-image-box">
+                        <img src="" alt="Layanan Detail" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Glow Salon. All Rights Reserved. | <a href="admin.html" class="admin-link">Admin Area</a></p>
+    </footer>
+    <div id="sticky-cta" class="sticky-cta">
+        <a href="booking.html" class="btn btn-sticky-cta">Book Now</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceId = urlParams.get('id');
+
+            // 1. DATA LAYANAN (Ini adalah simulasi database Anda)
+            const serviceData = {
+                'hairstyle': {
+                    title: 'Hairstyle & Coloring',
+                    desc: 'Transformasi total gaya rambut Anda dengan teknik pewarnaan terbaru, highlighting, balayage, atau ombre, dikerjakan oleh stylist bersertifikat.',
+                    why: 'Kami hanya menggunakan pewarna bebas amonia dan produk perawatan rambut premium untuk memastikan warna tahan lama dan rambut tetap sehat berkilau.',
+                    price: 'Rp 350.000',
+                    process: [
+                        'Konsultasi gaya dan warna dengan ahli (15 Menit).',
+                        'Proses pewarnaan/styling dengan produk premium.',
+                        'Perawatan keramas dan masker (Deep conditioning).',
+                        'Finishing look yang sempurna dan elegan.'
+                    ],
+                    image: 'images/service1.png'
+                },
+                'makeup': {
+                    title: 'Makeup & Bridal Riasan',
+                    desc: 'Layanan riasan profesional untuk acara penting seperti pernikahan, wisuda, atau sesi foto. Kami menjamin daya tahan riasan hingga 12 jam.',
+                    why: 'Menggunakan merek makeup high-end yang teruji dan teknik aplikasi airbrush untuk hasil yang mulus, ringan, dan flawless.',
+                    price: 'Rp 600.000',
+                    process: [
+                        'Konsultasi kebutuhan riasan dan konsep acara.',
+                        'Aplikasi primer dan skincare base.',
+                        'Teknik riasan sesuai tema (Natural, Bold, atau Glamour).',
+                        'Finishing dan setting spray untuk daya tahan optimal.'
+                    ],
+                    image: 'images/service2.png'
+                },
+                'spa': {
+                    title: 'Body Treatment & Spa',
+                    desc: 'Pengalaman relaksasi tubuh lengkap dengan pijat refleksi, lulur rempah, dan sauna. Memulihkan energi dan meremajakan kulit.',
+                    why: 'Terapis profesional kami menggunakan minyak esensial organik dan scrub alami, disajikan dalam ruangan yang tenang dan aroma terapi yang menenangkan.',
+                    price: 'Rp 400.000',
+                    process: [
+                        'Pemilihan minyak esensial dan scrub.',
+                        'Pijat relaksasi tubuh penuh (60/90 Menit).',
+                        'Lulur dan bilas hangat.',
+                        'Sesi sauna opsional.'
+                    ],
+                    image: 'images/service3.png'
+                },
+                'facial': {
+                    title: 'Facials & Skincare',
+                    desc: 'Perawatan wajah personal yang disesuaikan dengan jenis dan masalah kulit Anda (anti-aging, hydrating, atau acne solution).',
+                    why: 'Kami melakukan analisis kulit mendalam sebelum perawatan dan menggunakan rangkaian produk yang telah teruji klinis dan disetujui dokter kulit.',
+                    price: 'Rp 300.000',
+                    process: [
+                        'Skin analysis dan konsultasi.',
+                        'Cleansing dan exfoliating.',
+                        'Ekstraksi komedo dan masker khusus.',
+                        'Aplikasi serum dan pelembab.'
+                    ],
+                    image: 'images/service4.png'
+                },
+                'manicure': {
+                    title: 'Manicure & Pedicure',
+                    desc: 'Perawatan kuku profesional yang mencakup pembentukan kuku, perawatan kutikula, pijat tangan/kaki, dan aplikasi cat kuku atau nail art.',
+                    why: 'Menggunakan peralatan yang disterilkan dan cat kuku vegan/cruelty-free dari merek terkemuka. Tersedia berbagai pilihan nail art.',
+                    price: 'Rp 150.000',
+                    process: [
+                        'Pembersihan dan pembentukan kuku.',
+                        'Perawatan kutikula (Cuticle treatment).',
+                        'Pijat tangan/kaki yang menyegarkan.',
+                        'Aplikasi cat kuku / nail art.'
+                    ],
+                    image: 'images/service5.png'
+                },
+                'lash': {
+                    title: 'Lash & Brow Bar',
+                    desc: 'Layanan ekstensi bulu mata (eyelash extension) atau lash lift dan penataan alis (brow lamination/threading) untuk tampilan mata yang lebih dramatis.',
+                    why: 'Pemasangan bulu mata dilakukan helai demi helai dengan mapping yang presisi, menggunakan lem yang aman dan hypoallergenic untuk kenyamanan.',
+                    price: 'Rp 280.000',
+                    process: [
+                        'Konsultasi bentuk dan ketebalan.',
+                        'Pembersihan area mata.',
+                        'Aplikasi ekstensi bulu mata atau proses lash lift.',
+                        'Penyisiran dan perawatan akhir.'
+                    ],
+                    image: 'images/service6.png'
+                }
+                
+                // Jika ID layanan tidak ditemukan
+                ,'default': {
+                    title: 'Layanan Tidak Ditemukan',
+                    desc: 'Mohon maaf, layanan yang Anda cari tidak tersedia atau ID yang dimasukkan salah.',
+                    why: 'Kembali ke daftar layanan untuk melihat penawaran kami.',
+                    price: 'Rp 0',
+                    process: [],
+                    image: 'images/default.png' 
+                }
+            };
+
+
+            // 2. MEMUAT KONTEN SESUAI ID
+            const service = serviceData[serviceId] || serviceData['default'];
+
+            document.getElementById('detail-title').textContent = service.title + ' - Glow Salon';
+            document.getElementById('service-title').textContent = service.title;
+            document.getElementById('service-description').textContent = service.desc;
+            document.getElementById('service-why-us').textContent = service.why;
+            document.getElementById('service-image').querySelector('img').src = service.image;
+            document.getElementById('service-image').querySelector('img').alt = service.title;
+            
+            // Memuat harga
+            document.getElementById('service-price-box').querySelector('.price-tag').textContent = service.price;
+
+            // Memuat proses layanan (list)
+            const processList = document.getElementById('service-process');
+            processList.innerHTML = ''; // Kosongkan list default
+            
+            if (service.process && service.process.length > 0) {
+                 service.process.forEach(step => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-check-circle"></i> ${step}`;
+                    processList.appendChild(li);
+                });
+            } else {
+                 const li = document.createElement('li');
+                 li.textContent = 'Detail proses tidak tersedia.';
+                 processList.appendChild(li);
+            }
+        });
+    </script>
+</body>
+</html>
